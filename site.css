@@ -234,3 +234,19 @@ p { margin: 0 0 1em; max-width: var(--medida); }
 .oport .botao { margin-top: auto; align-self: flex-start; }
 .oport-whats { margin-top: .7rem; font-size: .9rem; color: var(--whats); font-weight: 600; }
 @media (max-width: 960px) { .oportunidades { grid-template-columns: 1fr; } }
+
+/* 02/12: cadastro online com QR Code */
+.online { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
+.online-texto h2 { margin-top: 0; }
+.online-texto p { max-width: var(--medida); }
+.online-passos { margin: 1rem 0 1.5rem; padding-left: 1.25rem; color: var(--cinza); }
+.online-passos li { margin: .35rem 0; }
+.online-qr { margin: 0; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); padding: 1.25rem; text-align: center; width: 15rem; }
+.online-qr svg { width: 100%; height: auto; display: block; }
+.online-qr svg path { fill: var(--indigo); }
+.online-qr figcaption { font-size: .85rem; color: var(--cinza); margin-top: .75rem; line-height: 1.4; }
+.online-qr figcaption a { word-break: break-all; }
+@media (max-width: 720px) {
+  .online { grid-template-columns: 1fr; }
+  .online-qr { width: 12rem; }
+}

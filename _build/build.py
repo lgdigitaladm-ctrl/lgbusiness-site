@@ -43,6 +43,44 @@ MARCA_SVG = (
 )
 
 
+# 02/12: cadastro online (formulários da LG em lg-forms) com botão, QR Code e endereço visível.
+FORMS = "https://lg-forms.lgdigital-adm.workers.dev/"
+
+
+def qr_svg(url):
+    import io
+    import qrcode
+    import qrcode.image.svg
+    q = qrcode.QRCode(border=0, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    q.add_data(url)
+    q.make(fit=True)
+    b = io.BytesIO()
+    q.make_image(image_factory=qrcode.image.svg.SvgPathImage).save(b)
+    svg = b.getvalue().decode()
+    return svg[svg.index("<svg"):].replace("<svg", '<svg role="img" aria-label="QR Code para ' + url.replace("https://", "") + '"', 1)
+
+
+def online_html(titulo, texto, chave, origem, botao, passos):
+    url = FORMS + chave
+    lis = "".join(f"<li>{x}</li>" for x in passos)
+    return f"""
+<section class="secao escura" id="cadastro-online">
+  <div class="conteiner online">
+    <div class="online-texto">
+      <h2>{titulo}</h2>
+      <p>{texto}</p>
+      <ol class="online-passos">{lis}</ol>
+      <div class="acoes"><a class="botao" href="{url}" target="_blank" rel="noopener" data-origem="{origem}">{botao}</a></div>
+    </div>
+    <figure class="online-qr">
+      {qr_svg(url)}
+      <figcaption>Aponte a câmera do celular<br><a href="{url}" target="_blank" rel="noopener" data-origem="{origem}-link">{url.replace("https://", "")}</a></figcaption>
+    </figure>
+  </div>
+</section>
+"""
+
+
 def versao(nome):
     with open(os.path.join(RAIZ, nome), "rb") as f:
         return hashlib.md5(f.read()).hexdigest()[:8]
@@ -224,6 +262,7 @@ def montar():
     <p class="lead">Use o endereço da LG Business no CNPJ da sua empresa, com mesa identificada e recepção de correspondências. Planos a partir de R$ 149 por mês.</p>
     <div class="acoes">
       <a class="botao whats" href="{wa_endereco}" target="_blank" rel="noopener" data-origem="endereco-topo">Falar no WhatsApp</a>
+      <a class="botao claro" href="#cadastro-online" data-origem="endereco-topo-cadastro">Contratar online</a>
     </div>
   </div>
 </section>
@@ -299,6 +338,7 @@ def montar():
                     "addressRegion": "SP", "postalCode": "17015-200", "addressCountry": "BR"},
         "openingHours": "Mo-Fr 09:00-17:00",
     }
+    endereco += online_html("Contrate online", "Já escolheu o plano? Faça seu cadastro agora, sem sair de casa. Escolha \"Empresa (endereço fiscal, mesa ou sala)\" no início do formulário.", "lg_cad", "endereco-cadastro", "Fazer meu cadastro", ["Preencha o cadastro pelo celular ou computador (leva poucos minutos).", "Nossa equipe confere os dados e confirma as condições com você.", "O contrato chega por e-mail e WhatsApp para assinar pelo celular."])
     ld = '<script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False) + "</script>\n"
     pagina("endereco-fiscal-bauru", "Endereço fiscal em Bauru a partir de R$ 149/mês | LG Business",
            "Endereço fiscal e comercial no Centro de Bauru para serviços e comércio, com mesa identificada e recepção de correspondências.",
@@ -358,6 +398,7 @@ def montar():
   </div>
 </section>
 """
+    salas += online_html("Alugue sua sala online", "Visitou e gostou da sala? Faça o cadastro da sua empresa por aqui. Escolha \"Empresa (endereço fiscal, mesa ou sala)\" no início do formulário.", "lg_cad", "salas-cadastro", "Fazer meu cadastro", ["Preencha o cadastro pelo celular ou computador (leva poucos minutos).", "Nossa equipe confere os dados e confirma as condições com você.", "O contrato chega por e-mail e WhatsApp para assinar pelo celular."])
     pagina("salas-e-coworking", "Salas comerciais e sala de reunião no Centro de Bauru | LG Business",
            "Salas privativas com vaga de garagem por R$ 1.250/mês e sala de reunião por R$ 150/hora no Centro de Bauru.",
            salas, "salas")
@@ -463,6 +504,7 @@ def montar():
   </div>
 </section>
 """
+    imv += online_html("Cadastro para locação", "Vai alugar um imóvel com a LG, é fiador ou proprietário? Faça seu cadastro online. No início do formulário, escolha se você é inquilino, fiador ou proprietário.", "lg_cad", "imoveis-cadastro", "Fazer meu cadastro", ["Preencha o cadastro pelo celular ou computador.", "Envie o comprovante de renda pelo WhatsApp ou e-mail, quando pedido.", "O contrato chega por e-mail e WhatsApp para assinar pelo celular, depois da vistoria."])
     pagina("imoveis", "Imóveis à venda e para alugar em Bauru | LG Business",
            "Casas, apartamentos, salões e terrenos à venda e para alugar em Bauru. Administração de aluguéis com corretor CRECI 101.538-F.",
            imv, "imoveis", dados)
@@ -566,7 +608,7 @@ def montar():
   <div class="conteiner">
     <h1>Compra e venda de empresas</h1>
     <p class="lead">Assessoria para vender ou comprar um negócio com segurança: do valor da empresa à assinatura do contrato, com sigilo em todas as etapas.</p>
-    <div class="acoes"><a class="botao whats" href="{wa('Olá! Quero uma conversa sigilosa sobre compra ou venda de empresa.')}" target="_blank" rel="noopener" data-origem="ma-topo">Marcar conversa sigilosa</a></div>
+    <div class="acoes"><a class="botao whats" href="{wa('Olá! Quero uma conversa sigilosa sobre compra ou venda de empresa.')}" target="_blank" rel="noopener" data-origem="ma-topo">Marcar conversa sigilosa</a> <a class="botao claro" href="#cadastro-online" data-origem="ma-topo-interesse">Registrar interesse online</a></div>
   </div>
 </section>
 
@@ -604,6 +646,7 @@ def montar():
   </div>
 </section>
 """
+    ma += online_html("Tenho interesse em uma oportunidade", "Escolha a oportunidade e deixe seus dados. Você recebe o termo de sigilo para assinar pelo celular e, depois, os detalhes da empresa.", "lg_int", "ma-cadastro", "Registrar meu interesse", ["Preencha o formulário de interesse.", "Assine o termo de sigilo que chega por e-mail e WhatsApp.", "Receba os detalhes da oportunidade e marque uma conversa."])
     pagina("compra-e-venda-de-empresas", "Compra e venda de empresas em Bauru | LG Business",
            "Assessoria sigilosa para comprar ou vender empresas em Bauru e região: avaliação, preparação, negociação e contrato.",
            ma, "ma")
@@ -659,6 +702,7 @@ def montar():
     <p>Esta página explica como a L.G. Business Ltda. (CNPJ 08.468.684/0001-62) trata dados pessoais neste site, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
     <h2>Dados que recebemos</h2>
     <p>O site não grava os dados digitados nos formulários. Ao clicar em enviar, o WhatsApp abre com a sua mensagem, e só a recebemos se você decidir enviá-la. Usamos o que você nos enviar apenas para responder e prestar o serviço pedido.</p>
+    <p>Os cadastros online (contratação, locação e interesse em oportunidades) são enviados à LG Business e usados só para analisar o pedido, preparar o contrato e falar com você. Ficam guardados enquanto houver relação comercial ou obrigação legal.</p>
     <h2>Cookies e medição</h2>
     <p>Se você aceitar no aviso de cookies, usamos ferramentas do Google e da Meta para medir visitas e saber quais anúncios trazem contatos. Se recusar, essas ferramentas não são carregadas. Você pode mudar a escolha limpando os dados do site no seu navegador.</p>
     <h2>Seus direitos</h2>
