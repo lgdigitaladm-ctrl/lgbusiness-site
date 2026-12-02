@@ -81,6 +81,13 @@ def online_html(titulo, texto, chave, origem, botao, passos):
 """
 
 
+
+def no_topo(pagina_html, bloco):
+    """02/12: cadastro online logo abaixo do título da página, para destacar a contratação."""
+    i = pagina_html.index("</section>") + len("</section>")
+    return pagina_html[:i] + "\n" + bloco + pagina_html[i:]
+
+
 def versao(nome):
     with open(os.path.join(RAIZ, nome), "rb") as f:
         return hashlib.md5(f.read()).hexdigest()[:8]
@@ -338,7 +345,7 @@ def montar():
                     "addressRegion": "SP", "postalCode": "17015-200", "addressCountry": "BR"},
         "openingHours": "Mo-Fr 09:00-17:00",
     }
-    endereco += online_html("Contrate online", "Já escolheu o plano? Faça seu cadastro agora, sem sair de casa. Escolha \"Empresa (endereço fiscal, mesa ou sala)\" no início do formulário.", "lg_cad", "endereco-cadastro", "Fazer meu cadastro", ["Preencha o cadastro pelo celular ou computador (leva poucos minutos).", "Nossa equipe confere os dados e confirma as condições com você.", "O contrato chega por e-mail e WhatsApp para assinar pelo celular."])
+    endereco = no_topo(endereco, online_html("Contrate online", "Já escolheu o plano? Faça seu cadastro agora, sem sair de casa. Escolha \"Empresa (endereço fiscal, mesa ou sala)\" no início do formulário.", "lg_cad", "endereco-cadastro", "Fazer meu cadastro", ["Preencha o cadastro pelo celular ou computador (leva poucos minutos).", "Nossa equipe confere os dados e confirma as condições com você.", "O contrato chega por e-mail e WhatsApp para assinar pelo celular."]))
     ld = '<script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False) + "</script>\n"
     pagina("endereco-fiscal-bauru", "Endereço fiscal em Bauru a partir de R$ 149/mês | LG Business",
            "Endereço fiscal e comercial no Centro de Bauru para serviços e comércio, com mesa identificada e recepção de correspondências.",
@@ -398,7 +405,7 @@ def montar():
   </div>
 </section>
 """
-    salas += online_html("Alugue sua sala online", "Visitou e gostou da sala? Faça o cadastro da sua empresa por aqui. Escolha \"Empresa (endereço fiscal, mesa ou sala)\" no início do formulário.", "lg_cad", "salas-cadastro", "Fazer meu cadastro", ["Preencha o cadastro pelo celular ou computador (leva poucos minutos).", "Nossa equipe confere os dados e confirma as condições com você.", "O contrato chega por e-mail e WhatsApp para assinar pelo celular."])
+    salas = no_topo(salas, online_html("Alugue sua sala online", "Visitou e gostou da sala? Faça o cadastro da sua empresa por aqui. Escolha \"Empresa (endereço fiscal, mesa ou sala)\" no início do formulário.", "lg_cad", "salas-cadastro", "Fazer meu cadastro", ["Preencha o cadastro pelo celular ou computador (leva poucos minutos).", "Nossa equipe confere os dados e confirma as condições com você.", "O contrato chega por e-mail e WhatsApp para assinar pelo celular."]))
     pagina("salas-e-coworking", "Salas comerciais e sala de reunião no Centro de Bauru | LG Business",
            "Salas privativas com vaga de garagem por R$ 1.250/mês e sala de reunião por R$ 150/hora no Centro de Bauru.",
            salas, "salas")
@@ -504,7 +511,7 @@ def montar():
   </div>
 </section>
 """
-    imv += online_html("Cadastro para locação", "Vai alugar um imóvel com a LG, é fiador ou proprietário? Faça seu cadastro online. No início do formulário, escolha se você é inquilino, fiador ou proprietário.", "lg_cad", "imoveis-cadastro", "Fazer meu cadastro", ["Preencha o cadastro pelo celular ou computador.", "Envie o comprovante de renda pelo WhatsApp ou e-mail, quando pedido.", "O contrato chega por e-mail e WhatsApp para assinar pelo celular, depois da vistoria."])
+    imv = no_topo(imv, online_html("Cadastro para locação", "Vai alugar um imóvel com a LG, é fiador ou proprietário? Faça seu cadastro online. No início do formulário, escolha se você é inquilino, fiador ou proprietário.", "lg_cad", "imoveis-cadastro", "Fazer meu cadastro", ["Preencha o cadastro pelo celular ou computador.", "Envie o comprovante de renda pelo WhatsApp ou e-mail, quando pedido.", "O contrato chega por e-mail e WhatsApp para assinar pelo celular, depois da vistoria."]))
     pagina("imoveis", "Imóveis à venda e para alugar em Bauru | LG Business",
            "Casas, apartamentos, salões e terrenos à venda e para alugar em Bauru. Administração de aluguéis com corretor CRECI 101.538-F.",
            imv, "imoveis", dados)
@@ -646,7 +653,7 @@ def montar():
   </div>
 </section>
 """
-    ma += online_html("Tenho interesse em uma oportunidade", "Escolha a oportunidade e deixe seus dados. Você recebe o termo de sigilo para assinar pelo celular e, depois, os detalhes da empresa.", "lg_int", "ma-cadastro", "Registrar meu interesse", ["Preencha o formulário de interesse.", "Assine o termo de sigilo que chega por e-mail e WhatsApp.", "Receba os detalhes da oportunidade e marque uma conversa."])
+    ma = no_topo(ma, online_html("Tenho interesse em uma oportunidade", "Escolha a oportunidade e deixe seus dados. Você recebe o termo de sigilo para assinar pelo celular e, depois, os detalhes da empresa.", "lg_int", "ma-cadastro", "Registrar meu interesse", ["Preencha o formulário de interesse.", "Assine o termo de sigilo que chega por e-mail e WhatsApp.", "Receba os detalhes da oportunidade e marque uma conversa."]))
     pagina("compra-e-venda-de-empresas", "Compra e venda de empresas em Bauru | LG Business",
            "Assessoria sigilosa para comprar ou vender empresas em Bauru e região: avaliação, preparação, negociação e contrato.",
            ma, "ma")
