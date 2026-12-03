@@ -250,3 +250,5 @@ p { margin: 0 0 1em; max-width: var(--medida); }
   .online { grid-template-columns: 1fr; }
   .online-qr { width: 12rem; }
 }
+.online-qr > a { display: block; border-radius: 6px; }
+.online-qr > a:focus-visible { outline: 3px solid var(--indigo); outline-offset: 4px; }

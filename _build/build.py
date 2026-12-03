@@ -73,8 +73,8 @@ def online_html(titulo, texto, chave, origem, botao, passos):
       <div class="acoes"><a class="botao" href="{url}" target="_blank" rel="noopener" data-origem="{origem}">{botao}</a></div>
     </div>
     <figure class="online-qr">
-      {qr_svg(url)}
-      <figcaption>Aponte a câmera do celular<br><a href="{url}" target="_blank" rel="noopener" data-origem="{origem}-link">{url.replace("https://", "")}</a></figcaption>
+      <a href="{url}" target="_blank" rel="noopener" data-origem="{origem}-qr" title="Abrir o formulário">{qr_svg(url)}</a>
+      <figcaption>Aponte a câmera do celular ou clique no QR Code<br><a href="{url}" target="_blank" rel="noopener" data-origem="{origem}-link">{url.replace("https://", "")}</a></figcaption>
     </figure>
   </div>
 </section>
