@@ -733,10 +733,29 @@ def montar():
     base404 = ("<script>(function(){var b=location.pathname.indexOf('/lgbusiness-site/')===0?'/lgbusiness-site/':'/';"
                "document.write('<base href=\\''+b+'\\'>');"
                "var m={'site/conteudo/bpo':'bpo-financeiro','site/conteudo/m-a':'compra-e-venda-de-empresas',"
-               "'site/conteudo/parceiros-profissionais':'','estrutura-organizacional':'','site/imoveis':'imoveis'};"
+               "'site/conteudo/parceiros-profissionais':'','estrutura-organizacional':'','site/imoveis':'imoveis',"
+               "'site/contato':'contato','site':''};"
                "var p=location.pathname.slice(b.length).replace(/\\/$/,'');"
-               "if(Object.prototype.hasOwnProperty.call(m,p)){location.replace(b+m[p]);}})();</script>\n")
+               "if(Object.prototype.hasOwnProperty.call(m,p)){location.replace(b+m[p]);}"
+               "else if(/^site\\//.test(p)){location.replace(b);}})();</script>\n")
     pagina("404", "Página não encontrada | LG Business", "Página não encontrada.", p404, "404", base404)
+
+    # ---------- endereços do site antigo que o Google ainda mostra (12/12/2026) ----------
+    # Página real (200) com redirecionamento imediato e canonical para a página nova,
+    # para o Google trocar os resultados antigos (telefone (14) 99130-3017 etc.) pelos novos.
+    def redirecionar(caminho, destino):
+        url = "https://lgbusiness.adm.br/" + destino
+        os.makedirs(os.path.join(RAIZ, caminho), exist_ok=True)
+        with open(os.path.join(RAIZ, caminho, "index.html"), "w", encoding="utf-8") as f:
+            f.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
+                    '<title>LG Business</title><meta name="robots" content="noindex">'
+                    '<link rel="canonical" href="%s"><meta http-equiv="refresh" content="0; url=%s">'
+                    '<script>location.replace("%s")</script></head><body>'
+                    '<p>Esta página mudou: <a href="%s">%s</a>. WhatsApp (14) 99183-9154.</p></body></html>\n'
+                    % (url, url, url, url, url))
+    redirecionar("site/contato", "contato")
+    redirecionar("estrutura-organizacional", "")
+    redirecionar("site/conteudo/parceiros-profissionais", "")
 
     # ---------- robots e sitemap ----------
     with open(os.path.join(RAIZ, "robots.txt"), "w") as f:
