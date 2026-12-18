@@ -182,8 +182,8 @@ def planos_html(origem):
         <p class="para">Para prestadores de serviço e MEI</p>
         <div class="preco">R$ 149<small>/mês</small></div>
         <ul>
-          <li>Endereço no Centro para o CNPJ</li>
-          <li>Mesa identificada com o nome da empresa</li>
+          <li>Domicílio tributário no Centro de Bauru</li>
+          <li>Caixa postal individualizada</li>
           <li>Recebimento de correspondências com aviso pelo WhatsApp</li>
         </ul>
         <a class="botao claro" href="{wa('Olá! Quero contratar o plano Endereço fiscal (R$ 149/mês).')}" target="_blank" rel="noopener" data-origem="{origem}-servicos">Contratar este plano</a>
@@ -191,27 +191,29 @@ def planos_html(origem):
       <div class="plano destaque">
         <h3>Endereço fiscal comércio</h3>
         <p class="para">Para empresas com Inscrição Estadual</p>
-        <div class="preco">R$ 199<small>/mês</small></div>
+        <div class="preco">R$ 259<small>/mês</small></div>
         <ul>
-          <li>Tudo do plano Endereço fiscal</li>
-          <li>Endereço aceito para empresas de comércio</li>
-          <li>Apoio na documentação do imóvel para o registro</li>
+          <li>Domicílio tributário no Centro de Bauru</li>
+          <li>Caixa postal individualizada</li>
+          <li>Recebimento de correspondências com aviso pelo WhatsApp</li>
         </ul>
-        <a class="botao claro" href="{wa('Olá! Quero contratar o plano Endereço fiscal comércio (R$ 199/mês).')}" target="_blank" rel="noopener" data-origem="{origem}-comercio">Contratar este plano</a>
+        <a class="botao claro" href="{wa('Olá! Quero contratar o plano Endereço fiscal comércio (R$ 259/mês).')}" target="_blank" rel="noopener" data-origem="{origem}-comercio">Contratar este plano</a>
       </div>
       <div class="plano">
-        <h3>Mesa individual</h3>
-        <p class="para">Para quem quer trabalhar no local</p>
-        <div class="preco">R$ 349<small>/mês</small></div>
+        <h3>Plano individual</h3>
+        <p class="para">Para quem quer trabalhar no local em horário comercial</p>
+        <div class="preco">R$ 449<small>/mês</small></div>
         <ul>
-          <li>Endereço fiscal incluído</li>
-          <li>Uso da mesa em horário comercial</li>
+          <li>Domicílio tributário no Centro de Bauru</li>
+          <li>Caixa postal individualizada</li>
+          <li>Recebimento de correspondências com aviso pelo WhatsApp</li>
+          <li>Mesa identificada com o nome da empresa</li>
           <li>Wi-Fi e recepção para seus clientes</li>
         </ul>
-        <a class="botao claro" href="{wa('Olá! Quero saber do plano Mesa individual (R$ 349/mês).')}" target="_blank" rel="noopener" data-origem="{origem}-mesa">Contratar este plano</a>
+        <a class="botao claro" href="{wa('Olá! Quero saber do Plano individual (R$ 449/mês).')}" target="_blank" rel="noopener" data-origem="{origem}-mesa">Contratar este plano</a>
       </div>
     </div>
-    <p class="nota">Temos 10 mesas identificadas na recepção. Antes de contratar, conferimos se a atividade da sua empresa pode usar o endereço.</p>"""
+    <p class="nota">Antes de contratar, conferimos se a atividade da sua empresa pode usar o endereço.</p>"""
 
 
 def montar():
@@ -228,7 +230,7 @@ def montar():
       <a class="link-seta" href="endereco-fiscal-bauru">Ver planos e preços</a>
     </div>
     <ul class="fatos">
-      <li><strong>R$ 149/mês</strong><span>Endereço fiscal com mesa identificada</span></li>
+      <li><strong>R$ 149/mês</strong><span>Endereço fiscal com caixa postal individualizada</span></li>
       <li><strong>Centro</strong><span>Rua Gérson França, 6-34, Bauru</span></li>
       <li><strong>CRC, CRECI e OAB</strong><span>Profissionais registrados no mesmo endereço</span></li>
     </ul>
@@ -266,7 +268,7 @@ def montar():
 <section class="cabeca-pagina">
   <div class="conteiner">
     <h1>Endereço fiscal no Centro de Bauru</h1>
-    <p class="lead">Use o endereço da LG Business no CNPJ da sua empresa, com mesa identificada e recepção de correspondências. Planos a partir de R$ 149 por mês.</p>
+    <p class="lead">Use o endereço da LG Business como domicílio tributário da sua empresa, com caixa postal individualizada e recebimento de correspondências com aviso pelo WhatsApp. Planos a partir de R$ 149 por mês.</p>
     <div class="acoes">
       <a class="botao whats" href="{wa_endereco}" target="_blank" rel="noopener" data-origem="endereco-topo">Falar no WhatsApp</a>
       <a class="botao claro" href="#cadastro-online" data-origem="endereco-topo-cadastro">Contratar online</a>
@@ -288,7 +290,7 @@ def montar():
       <li><h3>Conte sua atividade</h3><p>Pelo WhatsApp, diga o que sua empresa faz. Conferimos se o endereço atende.</p></li>
       <li><h3>Assine o contrato</h3><p>Enviamos o contrato e os documentos do imóvel pedidos no registro.</p></li>
       <li><h3>Atualize o cadastro</h3><p>Seu contador registra o novo endereço na Junta, na Receita e na Prefeitura.</p></li>
-      <li><h3>Receba na recepção</h3><p>Sua mesa ganha a placa da empresa e avisamos cada correspondência.</p></li>
+      <li><h3>Receba na recepção</h3><p>Sua empresa ganha uma caixa postal individualizada e avisamos cada correspondência pelo WhatsApp.</p></li>
     </ol>
   </div>
 </section>
@@ -299,7 +301,7 @@ def montar():
       <h2>O que está incluído</h2>
       <ul class="lista-check">
         <li>Endereço Rua Gérson França, 6-34, Centro, para o cadastro da empresa</li>
-        <li>Mesa identificada com o nome da empresa na recepção</li>
+        <li>Caixa postal individualizada na recepção</li>
         <li>Recebimento de cartas e encomendas em horário comercial</li>
         <li>Aviso pelo WhatsApp quando chegar correspondência</li>
         <li>Sala de reunião com desconto quando precisar</li>
@@ -313,8 +315,8 @@ def montar():
         <label>Plano de interesse
           <select name="plano" data-rotulo="Plano">
             <option>Endereço fiscal (R$ 149/mês)</option>
-            <option>Endereço fiscal comércio (R$ 199/mês)</option>
-            <option>Mesa individual (R$ 349/mês)</option>
+            <option>Endereço fiscal comércio (R$ 259/mês)</option>
+            <option>Plano individual (R$ 449/mês)</option>
             <option>Ainda não sei</option>
           </select>
         </label>
@@ -330,9 +332,9 @@ def montar():
     <h2>Perguntas frequentes</h2>
     <div class="faq">
       <details><summary>Posso usar o endereço para abrir ou mudar o CNPJ?</summary><p>Sim. Antes de contratar, conferimos se a atividade da sua empresa pode funcionar com endereço fiscal pelas regras da Prefeitura de Bauru.</p></details>
-      <details><summary>Atendem empresas de comércio com Inscrição Estadual?</summary><p>Sim, pelo plano Endereço fiscal comércio, de R$ 199 por mês.</p></details>
-      <details><summary>Como recebo minhas correspondências?</summary><p>A recepção recebe em horário comercial ({HORARIO.lower()}) e avisa você pelo WhatsApp. Você retira na sua mesa.</p></details>
-      <details><summary>Posso trabalhar no local?</summary><p>Sim, no plano Mesa individual. Para uma sala só sua, veja as <a href="salas-e-coworking">salas privativas</a>.</p></details>
+      <details><summary>Atendem empresas de comércio com Inscrição Estadual?</summary><p>Sim, pelo plano Endereço fiscal comércio, de R$ 259 por mês.</p></details>
+      <details><summary>Como recebo minhas correspondências?</summary><p>A recepção recebe em horário comercial ({HORARIO.lower()}) e avisa você pelo WhatsApp. Fica guardada na sua caixa postal individualizada até você retirar.</p></details>
+      <details><summary>Posso trabalhar no local?</summary><p>Sim, no Plano individual (R$ 449/mês), com mesa identificada, Wi-Fi e recepção para seus clientes em horário comercial. Para uma sala só sua, veja as <a href="salas-e-coworking">salas privativas</a>.</p></details>
       <details><summary>Quem cuida da mudança de endereço na Junta e na Receita?</summary><p>O seu contador. Se você não tiver um, nossa equipe contábil pode indicar como fazer.</p></details>
     </div>
   </div>
@@ -348,7 +350,7 @@ def montar():
     endereco = no_topo(endereco, online_html("Contrate online", "Já escolheu o plano? Faça seu cadastro agora, sem sair de casa. Escolha \"Empresa (endereço fiscal, mesa ou sala)\" no início do formulário.", "lg_cad", "endereco-cadastro", "Fazer meu cadastro", ["Preencha o cadastro pelo celular ou computador (leva poucos minutos).", "Nossa equipe confere os dados e confirma as condições com você.", "O contrato chega por e-mail e WhatsApp para assinar pelo celular."]))
     ld = '<script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False) + "</script>\n"
     pagina("endereco-fiscal-bauru", "Endereço fiscal em Bauru a partir de R$ 149/mês | LG Business",
-           "Endereço fiscal e comercial no Centro de Bauru para serviços e comércio, com mesa identificada e recepção de correspondências.",
+           "Endereço fiscal e comercial no Centro de Bauru para serviços e comércio, com caixa postal individualizada e recebimento de correspondências.",
            endereco, "endereco-fiscal", ld)
 
     # ---------- Salas ----------
@@ -386,7 +388,7 @@ def montar():
         <a class="botao claro" href="{wa('Olá! Quero reservar a sala de reunião da LG Business.')}" target="_blank" rel="noopener" data-origem="sala-reuniao">Reservar horário</a>
       </div>
     </div>
-    <p class="nota">Também temos 10 mesas identificadas para quem só precisa de endereço ou de um lugar para trabalhar algumas horas. Veja os <a href="endereco-fiscal-bauru">planos de endereço fiscal</a>.</p>
+    <p class="nota">Também temos planos de endereço fiscal com caixa postal individualizada e o Plano individual, com mesa identificada para trabalhar no local. Veja os <a href="endereco-fiscal-bauru">planos de endereço fiscal</a>.</p>
   </div>
 </section>
 
