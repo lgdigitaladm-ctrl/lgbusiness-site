@@ -207,7 +207,7 @@ def planos_html(origem):
           <li>Domicílio tributário no Centro de Bauru</li>
           <li>Caixa postal individualizada</li>
           <li>Recebimento de correspondências com aviso pelo WhatsApp</li>
-          <li>Mesa identificada com o nome da empresa</li>
+          <li>Mesa fixa identificada com o nome da empresa</li>
           <li>Wi-Fi e recepção para seus clientes</li>
         </ul>
         <a class="botao claro" href="{wa('Olá! Quero saber do Plano individual (R$ 449/mês).')}" target="_blank" rel="noopener" data-origem="{origem}-mesa">Contratar este plano</a>
@@ -334,7 +334,7 @@ def montar():
       <details><summary>Posso usar o endereço para abrir ou mudar o CNPJ?</summary><p>Sim. Antes de contratar, conferimos se a atividade da sua empresa pode funcionar com endereço fiscal pelas regras da Prefeitura de Bauru.</p></details>
       <details><summary>Atendem empresas de comércio com Inscrição Estadual?</summary><p>Sim, pelo plano Endereço fiscal comércio, de R$ 259 por mês.</p></details>
       <details><summary>Como recebo minhas correspondências?</summary><p>A recepção recebe em horário comercial ({HORARIO.lower()}) e avisa você pelo WhatsApp. Fica guardada na sua caixa postal individualizada até você retirar.</p></details>
-      <details><summary>Posso trabalhar no local?</summary><p>Sim, no Plano individual (R$ 449/mês), com mesa identificada, Wi-Fi e recepção para seus clientes em horário comercial. Para uma sala só sua, veja as <a href="salas-e-coworking">salas privativas</a>.</p></details>
+      <details><summary>Posso trabalhar no local?</summary><p>Sim, no Plano individual (R$ 449/mês), com mesa fixa identificada, Wi-Fi e recepção para seus clientes em horário comercial. Para uma sala só sua, veja as <a href="salas-e-coworking">salas privativas</a>.</p></details>
       <details><summary>Quem cuida da mudança de endereço na Junta e na Receita?</summary><p>O seu contador. Se você não tiver um, nossa equipe contábil pode indicar como fazer.</p></details>
     </div>
   </div>
@@ -388,7 +388,7 @@ def montar():
         <a class="botao claro" href="{wa('Olá! Quero reservar a sala de reunião da LG Business.')}" target="_blank" rel="noopener" data-origem="sala-reuniao">Reservar horário</a>
       </div>
     </div>
-    <p class="nota">Também temos planos de endereço fiscal com caixa postal individualizada e o Plano individual, com mesa identificada para trabalhar no local. Veja os <a href="endereco-fiscal-bauru">planos de endereço fiscal</a>.</p>
+    <p class="nota">Também temos planos de endereço fiscal com caixa postal individualizada e o Plano individual, com mesa fixa identificada para trabalhar no local. Veja os <a href="endereco-fiscal-bauru">planos de endereço fiscal</a>.</p>
   </div>
 </section>
 
